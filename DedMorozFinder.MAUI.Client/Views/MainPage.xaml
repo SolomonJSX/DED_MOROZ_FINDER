@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:DedMorozFinder.ViewModels"
+             x:Class="DedMorozFinder.Views.MainPage"
+             x:DataType="viewModels:MainViewModel"
+             Title="Ded Moroz Finder"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0B132B" Offset="0.0" />
+            <GradientStop Color="#162238" Offset="0.5" />
+            <GradientStop Color="#0D1B2A" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Padding="20, 30, 20, 20" RowSpacing="16">
+
+        <!-- 1. Праздничный Header -->
+        <VerticalStackLayout x:Name="HeaderSection" Grid.Row="0" Spacing="4" HorizontalOptions="Center">
+            <Label Text="🎅 ДЕД МОРОЗ FINDER" 
+                   TextColor="#FFFFFF" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalTextAlignment="Center"
+                   CharacterSpacing="1">
+                <Label.Shadow>
+                    <Shadow Brush="#D90429" Offset="0,2" Radius="12" Opacity="0.8" />
+                </Label.Shadow>
+            </Label>
+            <Label Text="✨ Детектор новогоднего волшебства ✨" 
+                   TextColor="#FFD166" 
+                   FontSize="12" 
+                   HorizontalTextAlignment="Center"
+                   FontAttributes="Italic" />
+        </VerticalStackLayout>
+
+        <!-- 2. Область отображения фото и рамок детекции -->
+        <Border x:Name="ImageCardSection" 
+                Grid.Row="1" 
+                StrokeShape="RoundRectangle 20" 
+                Stroke="#2D4059" 
+                StrokeThickness="1.5" 
+                BackgroundColor="#101C30"
+                Padding="0">
+            <Border.Shadow>
+                <Shadow Brush="#000000" Offset="0,8" Radius="20" Opacity="0.5" />
+            </Border.Shadow>
+
+            <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+
+                <!-- Placeholder когда фото еще не выбрано -->
+                <VerticalStackLayout IsVisible="{Binding IsPlaceholderVisible}"
+                                     HorizontalOptions="Center" 
+                                     VerticalOptions="Center" 
+                                     Spacing="12"
+                                     Padding="24">
+                    <Label Text="❄️" 
+                           FontSize="48" 
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Сделайте снимок на камеру&#x0a;или выберите фото из галереи" 
+                           TextColor="#8D99AE" 
+                           FontSize="15" 
+                           HorizontalTextAlignment="Center" 
+                           LineHeight="1.3" />
+                    <Label Text="Нейросеть мгновенно найдет Деда Мороза" 
+                           TextColor="#48CAE4" 
+                           FontSize="12" 
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- Фото -->
+                <Image Source="{Binding ImagePreview}" 
+                       Aspect="AspectFit" 
+                       HorizontalOptions="Fill" 
+                       VerticalOptions="Fill" />
+
+                <!-- Холст для рисования рамок -->
+                <GraphicsView x:Name="OverlayCanvas"
+                              HorizontalOptions="Fill" 
+                              VerticalOptions="Fill" />
+
+                <!-- Индикатор процесса детекции -->
+                <Border IsVisible="{Binding IsBusy}"
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="#CC0B132B"
+                        Stroke="#E63946"
+                        StrokeThickness="1.5"
+                        Padding="20, 16">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                           Color="#EF233C" 
+                                           WidthRequest="48" 
+                                           HeightRequest="48" />
+                        <Label Text="🔍 Ищем Деда Мороза..." 
+                               TextColor="#FFFFFF" 
+                               FontSize="13" 
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 3. Карточка статуса -->
+        <Border x:Name="StatusSection" 
+                Grid.Row="2" 
+                StrokeShape="RoundRectangle 14" 
+                Stroke="#24334C" 
+                StrokeThickness="1" 
+                BackgroundColor="#162238" 
+                Padding="16, 12">
+            <Label Text="{Binding StatusMessage}" 
+                   TextColor="#EDF2F4" 
+                   FontSize="14" 
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" 
+                   VerticalTextAlignment="Center" />
+        </Border>
+
+        <!-- 4. Панель праздничных кнопок -->
+        <Grid x:Name="ButtonsSection" Grid.Row="3" ColumnDefinitions="*, *" ColumnSpacing="14">
+            <!-- Кнопка Галереи -->
+            <Button x:Name="GalleryButton"
+                    Grid.Column="0" 
+                    Text="🖼️  Галерея" 
+                    Command="{Binding PickImageCommand}" 
+                    BackgroundColor="#1C2541" 
+                    TextColor="#FFFFFF" 
+                    BorderColor="#3A506B"
+                    BorderWidth="1.5"
+                    CornerRadius="14" 
+                    HeightRequest="54"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="OnButtonClicked">
+                <Button.Shadow>
+                    <Shadow Brush="#000000" Offset="0,4" Radius="8" Opacity="0.3" />
+                </Button.Shadow>
+            </Button>
+
+            <!-- Кнопка Камеры -->
+            <Button x:Name="CameraButton"
+                    Grid.Column="1" 
+                    Text="📸  Камера" 
+                    Command="{Binding CaptureImageCommand}" 
+                    BackgroundColor="#D90429" 
+                    TextColor="#FFFFFF" 
+                    BorderColor="#EF233C"
+                    BorderWidth="1.5"
+                    CornerRadius="14" 
+                    HeightRequest="54"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="OnButtonClicked">
+                <Button.Shadow>
+                    <Shadow Brush="#D90429" Offset="0,4" Radius="12" Opacity="0.5" />
+                </Button.Shadow>
+            </Button>
+        </Grid>
+    </Grid>
+</ContentPage>

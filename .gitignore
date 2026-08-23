@@ -9,6 +9,8 @@ __pycache__/
 *.jpg
 *.png
 *.mp4
+!docs/screenshots/**
+!DedMorozFinder.MAUI.Client/assets/**
 
 DedMorozFinder.Trainer/models/
 **/runs/
@@ -29,5 +31,6 @@ DedMorozFinder.Trainer/models/
 AppPackages/
 BundleArtifacts/
 *.apk
+!release/*.apk
 *.aab
 *.ipa

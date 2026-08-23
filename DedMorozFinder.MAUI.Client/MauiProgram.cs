@@ -1,24 +1,33 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using SkiaSharp.Views.Maui.Controls.Hosting;
+using DedMorozFinder.Services.Interfaces;
+using DedMorozFinder.Services.Implementations;
+using DedMorozFinder.ViewModels;
+using DedMorozFinder.Views;
 
 namespace DedMorozFinder;
 
 public static class MauiProgram
 {
-	public static MauiApp CreateMauiApp()
-	{
-		var builder = MauiApp.CreateBuilder();
-		builder
-			.UseMauiApp<App>()
-			.ConfigureFonts(fonts =>
-			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-			});
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .UseSkiaSharp()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
 
-#if DEBUG
-		builder.Logging.AddDebug();
-#endif
+        // Регистрация сервисов инференса
+        builder.Services.AddSingleton<IImagePreprocessor, ImagePreprocessor>();
+        builder.Services.AddSingleton<IObjectDetector, YoloV8Detector>();
+        builder.Services.AddSingleton<MediaService>();
 
-		return builder.Build();
-	}
-}
+        // Регистрация UI
+        builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<MainPage>();
+
+        return builder.Build();
+    }}

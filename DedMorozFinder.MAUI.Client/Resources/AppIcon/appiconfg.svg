@@ -1,8 +1,46 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <path d="m 105.50037,281.60863 c -2.70293,0 -5.00091,-0.90042 -6.893127,-2.70209 -1.892214,-1.84778 -2.837901,-4.04181 -2.837901,-6.58209 0,-2.58722 0.945687,-4.80389 2.837901,-6.65167 1.892217,-1.84778 4.190197,-2.77167 6.893127,-2.77167 2.74819,0 5.06798,0.92389 6.96019,2.77167 1.93749,1.84778 2.90581,4.06445 2.90581,6.65167 0,2.54028 -0.96832,4.73431 -2.90581,6.58209 -1.89221,1.80167 -4.212,2.70209 -6.96019,2.70209 z" style="fill:#ffffff;fill-rule:nonzero;stroke-width:0.838376" />
-    <path d="M 213.56111,280.08446 H 195.99044 L 149.69953,207.0544 c -1.17121,-1.84778 -2.14037,-3.76515 -2.90581,-5.75126 h -0.40578 c 0.36051,2.12528 0.54076,6.67515 0.54076,13.6496 v 65.13172 h -15.54349 v -99.36009 h 18.71925 l 44.7374,71.29798 c 1.89222,2.95695 3.1087,4.98917 3.64945,6.09751 h 0.26996 c -0.45021,-2.6325 -0.67573,-7.09015 -0.67573,-13.37293 v -64.02256 h 15.47557 z" style="fill:#ffffff;fill-rule:nonzero;stroke-width:0.838376" />
-    <path d="m 289.25134,280.08446 h -54.40052 v -99.36009 h 52.23835 v 13.99669 h -36.15411 v 28.13085 h 33.31621 v 13.9271 h -33.31621 v 29.37835 h 38.31628 z" style="fill:#ffffff;fill-rule:nonzero;stroke-width:0.838376" />
-    <path d="M 366.56466,194.72106 H 338.7222 v 85.3634 h -16.08423 v -85.3634 h -27.77455 v -13.99669 h 71.70124 z" style="fill:#ffffff;fill-rule:nonzero;stroke-width:0.838376" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Звезды / Снежинки на фоне -->
+    <path d="M120 100L124 114L138 118L124 122L120 136L116 122L102 118L116 114Z" fill="#FFD166" opacity="0.85"/>
+    <path d="M400 120L403 130L413 133L403 136L400 146L397 136L387 133L397 130Z" fill="#FFD166" opacity="0.75"/>
+    <path d="M80 320L83 330L93 333L83 336L80 346L77 336L67 333L77 330Z" fill="#FFD166" opacity="0.6"/>
+    <path d="M430 300L434 314L448 318L434 322L430 336L426 322L412 318L426 314Z" fill="#48CAE4" opacity="0.8"/>
+
+    <!-- Красный колпак Деда Мороза -->
+    <path d="M160 210C160 210 180 90 280 90C360 90 410 170 420 230C395 245 370 235 345 220C315 200 280 180 256 180C210 180 170 205 160 210Z" fill="#D90429"/>
+    <path d="M280 90C340 90 410 160 430 220C430 230 425 240 415 240C400 240 370 210 330 180C300 160 260 160 256 160C250 160 260 90 280 90Z" fill="#BA181B" opacity="0.5"/>
+
+    <!-- Помпон на шапке -->
+    <circle cx="435" cy="245" r="28" fill="#F8F9FA"/>
+    <circle cx="435" cy="245" r="24" fill="#FFFFFF"/>
+    <circle cx="442" cy="240" r="10" fill="#E9ECEF" opacity="0.6"/>
+
+    <!-- Лицо -->
+    <ellipse cx="256" cy="265" rx="76" ry="60" fill="#FCD5CE"/>
+    <ellipse cx="210" cy="275" rx="16" ry="10" fill="#F4A261" opacity="0.4"/>
+    <ellipse cx="302" cy="275" rx="16" ry="10" fill="#F4A261" opacity="0.4"/>
+
+    <!-- Глаза (добрый прищур) -->
+    <path d="M210 256C215 250 225 250 230 256" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M282 256C287 250 297 250 302 256" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Красный нос -->
+    <ellipse cx="256" cy="272" rx="15" ry="11" fill="#E63946"/>
+    <ellipse cx="253" cy="269" rx="4" ry="2" fill="#FFFFFF" opacity="0.7"/>
+
+    <!-- Белая опушка шапки -->
+    <rect x="146" y="196" width="220" height="42" rx="21" fill="#F8F9FA"/>
+    <ellipse cx="170" cy="217" rx="24" ry="20" fill="#FFFFFF"/>
+    <ellipse cx="212" cy="217" rx="24" ry="20" fill="#FFFFFF"/>
+    <ellipse cx="256" cy="217" rx="24" ry="20" fill="#FFFFFF"/>
+    <ellipse cx="300" cy="217" rx="24" ry="20" fill="#FFFFFF"/>
+    <ellipse cx="342" cy="217" rx="24" ry="20" fill="#FFFFFF"/>
+
+    <!-- Пышная борода Деда Мороза -->
+    <path d="M170 270C150 310 160 380 200 420C230 450 282 450 312 420C352 380 362 310 342 270C326 295 296 300 256 300C216 300 186 295 170 270Z" fill="#F8F9FA"/>
+    <path d="M185 285C170 320 180 380 215 410C240 435 272 435 297 410C332 380 342 320 327 285C310 305 285 310 256 310C227 310 202 305 185 285Z" fill="#FFFFFF"/>
+
+    <!-- Усы -->
+    <path d="M256 280C236 270 196 280 186 310C216 310 246 295 256 285C266 295 296 310 326 310C316 280 276 270 256 280Z" fill="#FFFFFF"/>
+    <path d="M256 283C240 276 208 285 200 306C224 306 248 295 256 287C264 295 288 306 312 306C304 285 272 276 256 283Z" fill="#EDF2F4"/>
 </svg>
